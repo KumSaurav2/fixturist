@@ -1,0 +1,12 @@
+src/**
+test/**
+test-app/**
+scripts/**
+.vscode/**
+**/*.map
+**/*.ts
+!node_modules/typescript/lib/*.d.ts
+tsconfig.json
+vitest.config.ts
+esbuild.mjs
+.gitignore

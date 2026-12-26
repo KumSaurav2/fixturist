@@ -1,0 +1,151 @@
+{
+  "name": "fixturist",
+  "displayName": "Fixturist",
+  "description": "Preview any React component instantly with fixtures generated from its TypeScript props.",
+  "version": "0.4.2",
+  "publisher": "fixturist",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Testing",
+    "Other"
+  ],
+  "keywords": [
+    "react",
+    "fixtures",
+    "preview",
+    "storybook",
+    "components"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:typescriptreact"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "fixturist.preview",
+        "title": "Preview Component",
+        "category": "Fixturist",
+        "icon": "$(play)"
+      },
+      {
+        "command": "fixturist.generateFixtures",
+        "title": "Generate Fixtures",
+        "category": "Fixturist"
+      },
+      {
+        "command": "fixturist.regenerateFixtures",
+        "title": "Regenerate Fixtures (overwrite)",
+        "category": "Fixturist"
+      },
+      {
+        "command": "fixturist.stopServer",
+        "title": "Stop Preview Server",
+        "category": "Fixturist"
+      },
+      {
+        "command": "fixturist.createSetupFile",
+        "title": "Create Preview Setup File (fixturist.preview.tsx)",
+        "category": "Fixturist"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "fixturist.preview",
+          "when": "resourceLangId == typescriptreact",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "fixturist.preview",
+          "when": "resourceExtname == .tsx",
+          "group": "navigation@90"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "fixturist.preview",
+          "when": "editorLangId == typescriptreact"
+        },
+        {
+          "command": "fixturist.generateFixtures",
+          "when": "editorLangId == typescriptreact"
+        },
+        {
+          "command": "fixturist.regenerateFixtures",
+          "when": "editorLangId == typescriptreact"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Fixturist",
+      "properties": {
+        "fixturist.codeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show Preview / Generate Fixtures links above React components."
+        },
+        "fixturist.port": {
+          "type": "number",
+          "default": 5199,
+          "description": "Preferred port for the preview server. The next free port is used if it is taken."
+        },
+        "fixturist.seed": {
+          "type": "number",
+          "default": 1,
+          "description": "Seed for generated data. Change it to get different (but still stable) values."
+        },
+        "fixturist.globalImports": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Files (relative to the project root) imported before every preview, e.g. global CSS. When empty, src/index.css is used if it exists."
+        },
+        "fixturist.fakerMap": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "description": "Map a prop-name regex to a faker method, e.g. { \"^sku$\": \"string.alphanumeric\" }."
+        },
+        "fixturist.writeFixtureFiles": {
+          "type": "boolean",
+          "default": true,
+          "description": "Write a *.fixture.ts file next to each previewed component. When off, fixtures are generated in memory and nothing is written until you click Edit fixtures."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "smoke": "tsx scripts/smoke.ts",
+    "package": "vsce package --skip-license --allow-missing-repository",
+    "vscode:prepublish": "npm run build",
+    "pretest": "npm run build"
+  },
+  "dependencies": {
+    "typescript": "^5.6.3"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^9.3.0",
+    "@types/node": "^20.17.0",
+    "@types/react": "^18.3.12",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.24.0",
+    "tsx": "^4.19.2",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}
